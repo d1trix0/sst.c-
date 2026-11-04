@@ -6,7 +6,7 @@ using namespace std;
 
 const int MAX_MOKINIU = 100;
 const int MAX_PAZYMIU = 10;
-
+// logikos patikrinimos
 int nuskaitytiSkaiciu(string pranesimas, int nuo, int iki)
 {
     int skaicius;
@@ -30,7 +30,7 @@ int nuskaitytiSkaiciu(string pranesimas, int nuo, int iki)
              << nuo << " iki " << iki << ".\n";
     }
 }
-
+// funkc 1
 int pasirinktiMokini(string vardai[], int mokiniuKiekis)
 {
     cout << "Mokiniai:\n";
@@ -42,7 +42,7 @@ int pasirinktiMokini(string vardai[], int mokiniuKiekis)
     return nuskaitytiSkaiciu(
         "Mokinio numeris: ", 1, mokiniuKiekis) - 1;
 }
-
+// new mokinis
 void ivestiMokini(
     string vardai[],
     int pazymiai[][MAX_PAZYMIU],
@@ -58,7 +58,7 @@ void ivestiMokini(
     cin.ignore(1000, '\n');
     cout << "Iveskite mokinio varda: ";
     getline(cin, vardai[mokiniuKiekis]);
-
+// pazimio patikrinimas
     pazymiuKiekiai[mokiniuKiekis] = nuskaitytiSkaiciu(
         "Kiek mokinys turi pazymiu (0-10)? ", 0, MAX_PAZYMIU);
 
@@ -71,7 +71,7 @@ void ivestiMokini(
     mokiniuKiekis++;
     cout << "Mokinys pridetas.\n";
 }
-
+//perziureti Visus Mokinius funkc 2
 void perziuretiVisusMokinius(
     string vardai[],
     int pazymiai[][MAX_PAZYMIU],
@@ -101,7 +101,7 @@ void perziuretiVisusMokinius(
         cout << endl;
     }
 }
-
+// konkretu mokinio pazimis funkc 3
 void perziuretiMokini(
     string vardai[],
     int pazymiai[][MAX_PAZYMIU],
@@ -129,7 +129,7 @@ void perziuretiMokini(
 
     cout << endl;
 }
-
+// atnaujinti Pazymi funkc 4
 void atnaujintiPazymi(
     string vardai[],
     int pazymiai[][MAX_PAZYMIU],
@@ -152,12 +152,13 @@ void atnaujintiPazymi(
 
     int pazymioNumeris = nuskaitytiSkaiciu(
         "Pazymio numeris: ", 1, pazymiuKiekiai[mokinioNumeris]) - 1;
+    
     pazymiai[mokinioNumeris][pazymioNumeris] =
         nuskaitytiSkaiciu("Iveskite nauja pazymi (1-10): ", 1, 10);
 
     cout << "Pazymys atnaujintas.\n";
 }
-
+// vidurkis funkc 5
 void apskaiciuotiVidurki(
     string vardai[],
     int pazymiai[][MAX_PAZYMIU],
@@ -190,7 +191,7 @@ void apskaiciuotiVidurki(
     cout << vardai[mokinioNumeris] << " pazymiu vidurkis: "
          << fixed << setprecision(2) << vidurkis << endl;
 }
-
+// istrinti ,okinio funkc 6
 void pasalintiMokini(
     string vardai[],
     int pazymiai[][MAX_PAZYMIU],
