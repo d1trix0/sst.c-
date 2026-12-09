@@ -1,0 +1,4 @@
+﻿  meniurest.cpp
+C:\Users\artem\OneDrive\Desktop\test\meniurest\meniurest.cpp(26,17): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\artem\OneDrive\Desktop\test\meniurest\meniurest.cpp(107,11): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+  meniurest.vcxproj -> C:\Users\artem\OneDrive\Desktop\test\meniurest\x64\Debug\meniurest.exe
