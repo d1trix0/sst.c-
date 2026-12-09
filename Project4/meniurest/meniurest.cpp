@@ -34,4 +34,18 @@ void getData() {
 
 	portions.assign(menuList.size(), 0); // asign portions vector with zeros
 }
+// Parodo meniu
+void showMenu() {
+    cout << "Sveiki atvyke i restorana!" << endl << endl;
+
+    for (int i = 0; i < menuList.size(); i++) {
+        cout << i + 1 << ". " << menuList[i].menuItem << "  "
+            << fixed << setprecision(2) << menuList[i].menuPrice << " EUR" << endl;
+    }
+
+    cout << endl;
+    cout << "Iveskite patiekalo numeri (1-" << menuList.size() << "), tada porciju skaiciu." << endl;
+    cout << "Norint baigti, iveskite 0." << endl;
+}
+
 
