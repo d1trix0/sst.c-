@@ -1,50 +1,100 @@
 ﻿
 #include <iostream>
-#include <vector>
 #include <iomanip>
 #include <fstream>
 #include <string>
 #include <windows.h>
 using namespace std;
 
-struct menuItemType {
+
+class MenuItem {
+private:
     string menuItem;
     double menuPrice;
+
+public:
+    MenuItem() {
+        menuItem = "";
+        menuPrice = 0;
+    }
+
+    MenuItem(string name, double price) {
+        menuItem = name;
+        menuPrice = price;
+    }
+
+    string getName() const {
+        return menuItem;
+    }
+
+    double getPrice() const {
+        return menuPrice;
+    }
+
+    void setName(string name) {
+        menuItem = name;
+    }
+
+    void setPrice(double price) {
+        if (price > 0) {
+            menuPrice = price;
+        }
+    }
 };
 
-vector<menuItemType> menuList;
-vector<int> portions;
+
+MenuItem* menuList = nullptr;
+int* portions = nullptr;
+
+int menuCount = 0;
 
 // Nuskaito meniu is failo
 void getData() {
     ifstream f("menu.txt");
     string line;
 
+    if (!f) {
+        return;
+    }
+
     getline(f, line); // praleidziame antraste
 
     while (getline(f, line)) {
-        int pos = line.find_last_of(',');
-
-        menuItemType item;
-        item.menuItem = line.substr(0, pos);// pries
-        item.menuPrice = stod(line.substr(pos + 1)); //po   stod(is teksto i skaiciu)
-
-        menuList.push_back(item);
+        menuCount++;
     }
 
-	portions.assign(menuList.size(), 0); // asign portions vector with zeros
+    f.close();
+
+    menuList = new MenuItem[menuCount];
+    portions = new int[menuCount]();
+
+    f.open("menu.txt");
+    getline(f, line); // praleidziame antraste
+
+    for (int i = 0; i < menuCount; i++) {
+        getline(f, line);
+
+        int pos = line.find_last_of(',');
+
+        string name = line.substr(0, pos);
+        double price = stod(line.substr(pos + 1));
+
+        menuList[i] = MenuItem(name, price);
+    }
+
+    f.close();
 }
 // Parodo meniu
 void showMenu() {
     cout << "Sveiki atvyke i restorana!" << endl << endl;
 
-    for (int i = 0; i < menuList.size(); i++) {
-        cout << i + 1 << ". " << menuList[i].menuItem << "  "
-            << fixed << setprecision(2) << menuList[i].menuPrice << " EUR" << endl;
+    for (int i = 0; i < menuCount; i++) {
+        cout << i + 1 << ". " << menuList[i].getName() << "  "
+            << fixed << setprecision(2) << menuList[i].getPrice() << " EUR" << endl;
     }
 
     cout << endl;
-    cout << "Iveskite patiekalo numeri (1-" << menuList.size() << "), tada porciju skaiciu." << endl;
+    cout << "Iveskite patiekalo numeri (1-" << menuCount << "), tada porciju skaiciu." << endl;
     cout << "Norint baigti, iveskite 0." << endl;
 }
 // Paraso cekio informacija
@@ -53,12 +103,12 @@ void writeCheck(ostream& o) {
 
     double subtotal = 0;
 
-    for (int i = 0; i < menuList.size(); i++) {
+    for (int i = 0; i < menuCount; i++) {
         if (portions[i] > 0) {
-            double sum = portions[i] * menuList[i].menuPrice;
+            double sum = portions[i] * menuList[i].getPrice();
             subtotal += sum;
 
-            o << portions[i] << "  " << left << setw(40) << menuList[i].menuItem
+            o << portions[i] << "  " << left << setw(40) << menuList[i].getName()
                 << right << setw(7) << fixed << setprecision(2) << sum << " EUR" << endl;
         }
     }
@@ -94,14 +144,14 @@ int main() {
 
     getData();
 
-    if (menuList.empty()) {
+    if (menuList == nullptr || menuCount == 0) {
         cout << "Nepavyko nuskaityti menu.txt" << endl;
         return 0;
     }
 
     showMenu();
 
-    int n = menuList.size();
+    int n = menuCount;
     bool ordered = false;
 
     while (true) {
@@ -145,6 +195,8 @@ int main() {
 
     cout << endl;
     printCheck();
+    delete[] menuList;
+    delete[] portions;
 
     return 0;
 }
